@@ -1,0 +1,130 @@
+#ContactDetails {
+    display: none;
+}
+
+.hide {
+    display: none;
+}
+ 
+.ho{
+    width: 55px;
+    height: 55px;
+    float: left;
+    position:relative;
+    margin: 10px;
+    display:flex;
+    position: relative;
+    animation: 25s infinite;
+    animation-iteration-count: infinite;
+  }
+
+#buttonsHead {
+    float: right;
+    margin-right: 30px;
+}
+
+#buttonsHead button{
+    background-color: #046380;
+    color: #FFF;
+    border: none;
+    padding: 20px;
+    font-size: 17px;
+    border-radius: 4px;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 2px 2px 0 #034154;
+    margin: 150px 65px 0px 0px;
+}
+
+ button:hover {
+    background-color: #8ba8b0;
+    transition: opacity .4s ease-out, transform .4s ease-out, visibility .4s ease-out;
+}  
+button:active {
+    background-color: #034154;
+    box-shadow: none;
+    position: relative;
+    top: -8px;
+    left: 2px;
+}
+#theInput{
+    font-weight:lighter;
+    font-size:30px;
+    font-family: 'Permanent Marker', cursive;
+    width: 95%;
+    margin: 560px 160px 0px 0px;
+    cursor: pointer;
+    transition: opacity .4s ease-out, transform .4s ease-out, visibility .4s ease-out;
+    outline: none;
+}
+  
+.mainDet{
+    margin-top: 20px;
+    box-sizing: border-box;
+} 
+table{ 
+    padding: 40px;
+    margin-right:  100px; 
+    box-sizing: border-box;
+    text-align: center;
+    width: 90%;  
+}
+thead th {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 100;
+    letter-spacing: 2px;
+    background:  rgb(27, 176, 174);
+    text-align: center;
+    background-color: rgb(27, 176, 174);
+    border-color: rgb(27, 176, 174);
+    color: #FFF;    
+    height: 50px;
+}
+tr {
+    padding: 20px 20px;
+    font-size: 20px;
+    background-color: #c5ccd1f6;
+    border-bottom: 2px solid #2193bf;
+    margin-bottom: 5px;
+    text-align: center;
+}
+ #trMainDet {
+    height: 35px;
+ }   
+tbody {
+    font-weight: 400;
+    padding: 20px;
+    text-align: center;
+    width: 33.3333%;
+    font-size:18px;
+}
+
+.moreContact {
+    font-weight:lighter;
+    font-size:60px;
+    font-family: 'Permanent Marker', cursive;
+    margin: 0px 100px 0px 0px;
+    padding: 70px;
+    cursor: pointer;
+    display: flex;  
+}  
+#diffrent {
+    padding: 0px;
+    font-size: 25px;
+    border-bottom: none;
+    margin-bottom:0px;
+    text-align: center;
+    margin-right:0px; 
+    box-sizing: border-box;
+    text-align: center;
+    width: 35%;  
+    z-index: 0;
+}
+#diffrent input {
+    width: 300px;
+    height: 40px;
+}
+#inputMoreContact {
+    margin: 80px 0px 0px 0px;
+}

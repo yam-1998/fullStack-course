@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>אתר לשמירת פרטי אנשי קשר</title>  
+    <link href="http://maxcdn.bootstrapcdn.com/font-awesome/4.1.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.css" integrity="sha256-46qynGAkLSFpVbEBog43gvNhfrOj+BmwXdxFgVK/Kvc=" crossorigin="anonymous" />  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Source+Code+Pro:400,900|Source+Sans+Pro:300,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/IndexTemplate.css">
+    <link rel="stylesheet" href="../css/contactDetails.css">
+    <link rel="icon" type="image/x-icon" href="../images/phone-book.png">
+</head>
+<body>
+    <!---------------------------------------REGISTER/SIGN TAMPLATE------------------------------------->
+    <template id="REGISTER">
+        <main id="mainSign">
+            <form action='javascript:moveLoginPage()' method="GET">
+                <fieldset>
+                    <legend id="sign_in">הרשמה לאתר ניהול אנשי קשר</legend>
+                    <div class="imgcontainer">
+                        <img src="../images/phone-book.png" alt="Avatar" class="avatar">
+                    </div>
+
+                    <div class="errorContainer">
+                        <label id="errorS"></label>
+                    </div>
+
+                    <div>
+                        <label for="username">שם משתמש: <span> (נא להכניס בין 4 ל15 תווים)</span></label>
+                        <input class="big" type="text" placeholder="הכנס שם משתמש" id="usernameS" name="Username" minlength="4" maxlength="15" required/>
+                    </div>
+
+                    <div>
+                        <label for="numId">מספר תעודת זהות: <span> (נא להכניס 9 ספרות, כולל סיפרת ביקורת )</span></label>
+                        <input class="big" type="tel" id="numId" placeholder="הכנס מספר תעודת זהות" name="NumId" size="9" required/>
+                    </div>
+
+                    <div>
+                        <label for="tel">מספר טלפון: <span> (נא להכניס בין 9 ל10 ספרות )</span></label>
+                        <input class="big" type="tel" id="tel" placeholder="הכנס מספר פלאפון" name="Tel" minlength="9" maxlength="10" required/>
+                    </div>
+        
+                    <div>
+                        <label for="email">:מייל</label>
+                        <input class="big" type="email" placeholder="הכנס כתובת email" id="email" name="Email" minlength="7" maxlength="25" required/>
+                    </div>
+        
+                    <div>
+                        <label for="password">סיסמא: (נא להכניס בין 4 ל15 תווים)</label>
+                        <input class="big" type="password" id="passwordS" placeholder="הכנס סיסמא" minlength="4" maxlength="15" name="Password" required/>
+                    </div>
+
+                    <div>
+                        <label for="password_again">:הכנס שוב את הסיסמא</label>
+                        <input class="big" type="password" id="passwordAgain" placeholder="הכנס שוב את הסיסמא" name="Password_again" minlength="4" maxlength="15" required/>
+                    </div>
+
+                    <div>
+                        <button id="buttonSign" type="submit" onclick="javascript:bSign()">הירשם</button>
+                    </div>
+
+                    <div class="container"> 
+                        <button type="reset" class="cancelbtn">איפוס</button>
+                        <span class="psw"><a href="javascript:moveLoginPage()">יש לי כבר חשבון</tr></span>
+                    </div>
+                </fieldset>
+            </form>
+        </main>
+    </template>
+<!---------------------------------------LOGIN TAMPLATE----------------------------------->
+    <template id="LOGIN">
+        <main id="mainLogin">
+            <form action="javascript:moveContactDetails()" method="GET">
+                <fieldset>
+                    <div class="imgcontainer">
+                        <img src="../images/phone-book.png" alt="Avatar" class="avatar">
+                    </div>
+
+                    <legend id="log_in">התחברות לאתר ניהול אנשי קשר</legend>
+
+                    <div class="errorContainer">
+                        <label id="error">שם משתמש או הסיסמא שגויים</label>
+                    </div>
+
+                    <div>
+                        <label for="username">:שם משתמש</label>
+                        <input class="big" type="text" placeholder="הכנס שם משתמש" id="username" name="Username" required/>
+                    </div>
+        
+                    <div>
+                        <label for="password">:סיסמא</label>
+                        <input class="big" type="password" placeholder="הכנס סיסמא" id="password" name="Password" required/>
+                    </div>
+
+                    <div>
+                        <button id="buttonLog" type="submit" onclick="bLog()">התחבר</button>
+                    </div>
+                    
+                    <div>
+                        <label>
+                            <input type="checkbox" checked="checked" name="remember" id="remember"> תזכור אותי 
+                        </label>
+                    </div>
+
+                    <div class="container"> 
+                        <button type="reset" class="cancelbtn">איפוס</button>
+                        <span class="psw"><a href="javascript:moveSignPage()">אין לי חשבון</a></tr></span>
+                    </div>
+                </fieldset>
+            </form>
+        </main>
+
+        <!-- footer-->    
+        <footer class="footer" id="footer">
+         <div class="footer-content">
+             <div class="footer-section-contantUs" id="footer-section-contantUs">
+                <h3 class="activityTimeHead"><span> אודות </span></h3>
+                <p>
+                     , אתר זה נועד לשמירת ספר הטלפונים שלך
+                </p>
+                <p>
+                     , האתר זה נותן לך גישה לפרטי אנשי הקשר שלך מכל מקום בעולם בכל שעה  
+                </p>
+                <p>
+                     אין צורך לדאגה של לתפיסת זיכרון במכשיר הטלפוני או כשמתחדשים לטלפון חדש 
+                </p>
+                <p>
+                      ( ; הפרטים שלך תמיד שמורים אצלנו 
+                </p>
+            </div>
+            <div class="footer-section-contantUs" id="footer-section-contantUs">
+                <h3 class="contantUsHead"><span> דברו איתנו </span></h3>
+                <p>
+                    צור קשר
+                </p>
+                <span>  &nbsp; ימים א'-ה' בין השעות 9:00-17:00 <i class="fa fa-clock-o"></i></span> 
+                <span>  &nbsp; *6362 <i class="fa fa-phone"></i></span> 
+                <span>  &nbsp; RandM.jct.ac.il <i class="fa fa-envelope-o"></i></span> 
+            </div>
+         </div>
+          <div class="footer-bottom">
+               &copy;  R & M Contact Details Web | Designed by: Ranit Zohar & Miriam Halel
+         </div>
+        </footer> 
+    </template>
+    
+    <!---------------------------------------CONTACT DETAILS TAMPLATE------------------------------------>
+    <div id="ContactDetails">
+      <main id="mainContactDetails">
+
+        <div id="nav-bar" dir="rtl" >
+            <img id="logoimg" src="../images/contactIcon-removebg-preview.png"/>
+            <label id="loginNameC"> </label>
+            <a href="#footer-section-about" class="fa fa-clock-o"> <span>אודות</span></a>
+            <a href="#footer-section-contantUs" class="fa fa-cube"> <span>צור קשר </span></a>
+            <a id="sign_out" href="javascript:moveLoginPageCon()" class="fa fa-sign-out"> <span>התנתקות</span></a>
+            <div class="ho">
+                <img src="../images/giphy.gif"/>
+            </div><!--ho-->
+        </div>
+
+        <!--Sticky button-->  <!-- לשנות לתחילת הטבלה או הכותרת הראשונה של הדף -->
+        <div class="stickyButtonUp">
+        <a href="#buttonsHead" alt="כפתור לראש העמוד" >
+            <i class="fa fa-arrow-up"  alt="כפתור לראש העמוד" ></i> 
+            <span>לראש העמוד</span>
+        </a>
+        </div>
+    
+        <div id="buttonsHead">
+            <button id="btn1" onclick="javascript:renderHTML1()"><i class="fa fa-eye" aria-hidden="true"></i>הצגת אנשי קשר</button>
+            <button id="btn2" onclick="javascript:addContact1()"><i class="fa fa-plus-square-o" aria-hidden="true"></i>הוספת איש קשר</button>
+            <button id="btn3" onclick="javascript:editContact1()"><i class="fa fa-pencil" aria-hidden="true"></i>עריכת איש קשר</button>
+            <button id="btn4" onclick="javascript:deleteContact1()"><i class="fa fa-trash-o" aria-hidden="true"></i>מחיקת איש קשר</button>
+        </div>
+    
+        <grid dir="rtl" class="moreContact">
+            <form action="javascript:moveContactDetails()" method="GET" >
+                <div id="inputMoreContact">
+                    <p id="diffrent"><input class="hide" type="text" placeholder="  שם מלא  " id="username1" name="Username" minlength="4" maxlength="15" required/></p>
+                    <p id="diffrent"><input class="hide" type="number" id="tel1" placeholder="  הכנס מספר פלאפון  " name="Tel" minlength="9" maxlength="10" required/></p>
+                    <p id="diffrent"><input class="hide" type="email" placeholder="  הכנס כתובת email " id="email1" name="Email" minlength="7" maxlength="25" required/></p>
+                </div>
+                <p id="diffrent"><button id="add" class="hide" type="submit" onclick="javascript:addToLocal1()">הוסף</button></p>
+                <p id="diffrent"><button id="search" class="hide" type="submit" onclick="javascript:editFunc1()">חפש</button></p>
+                <p id="diffrent"><button id="edit" class="hide" type="submit" onclick="javascript:change()">ערוך</button></p>
+                <p id="diffrent"><button id="delete" class="hide" type="submit" onclick="javascript:delFunc1()">מחק</button></p>
+            </form>
+        </grid>
+        
+        <div class = "mainDet" dir="rtl">
+            <table id="grid" class="hide">
+                <thead>
+                    <tr id="trMainDet">
+                        <th><h1><strong>שם מלא</strong></h1></th>
+                        <th><h1><strong>פלאפון </strong></h1></th>
+                        <th><h1><strong>email </strong></h1></th>
+                    </tr> 
+                </thead>
+                <tbody id="details">
+    
+                </tbody>
+            </table>
+        </div>
+
+        <!-- footer-->    
+        <footer class="footer" id="footer2">
+            <div class="footer-content">
+                <div class="footer-section-about" id="footer-section-about">
+                    <h3 class="activityTimeHead"><span> אודות </span></h3>
+                    <p>
+                         , אתר זה נועד לשמירת ספר הטלפונים שלך
+                    </p>
+                    <p>
+                         , האתר זה נותן לך גישה לפרטי אנשי הקשר שלך מכל מקום בעולם בכל שעה  
+                    </p>
+                    <p>
+                         אין צורך לדאגה של לתפיסת זיכרון במכשיר הטלפוני או כשמתחדשים לטלפון חדש 
+                    </p>
+                    <p>
+                          ( ; הפרטים שלך תמיד שמורים אצלנו 
+                    </p>
+                </div>
+                <div class="footer-section-contantUs" id="footer-section-contantUs">
+                    <h3 class="contantUsHead"><span> דברו איתנו </span></h3>
+                    <p>
+                        צור קשר
+                    </p>
+                    <span>  &nbsp; ימים א'-ה' בין השעות 9:00-17:00 <i class="fa fa-clock-o"></i></span> 
+                    <span>  &nbsp; *6362 <i class="fa fa-phone"></i></span> 
+                    <span>  &nbsp; RandM.jct.ac.il <i class="fa fa-envelope-o"></i></span> 
+                    </div>
+            </div>
+            <div class="footer-bottom">
+                    &copy;  R & M Contact Details Web | Designed by: Ranit Zohar & Miriam Halel
+            </div>
+        </footer> 
+      </main> 
+    </div>
+    <script src="../js/FXMLHttpRequest.js"></script>
+    <script src="../js/Network.js"></script>
+    <script src="../js//Server.js"></script>
+    <script src="../js/DbAPI.js"></script>
+    <script src="../js/spaTemplate.js"></script>
+    <script src="../js/contactDetails.js"></script>
+</body>
+</html>
