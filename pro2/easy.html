@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!--רמה קלה של משחק מתמטיקה. הניקוד מצטבר ורק מציון מסויים אפשר להמשיך לשלב הבא. אם לא - האתר מליץ לחזור על השלב-->
+<html lang="he" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge, chrom=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="MATHstyle.css">       
+       <title>easy math</title>
+   </head>
+   
+    
+   <body>
+    <header>
+        <a href="proMT2.html"><figure><img class="logo" src="pictcher/logo.jpg"></figure></a>
+        <h1>קל</h1>
+
+    </header>
+    <button id="start">התחל!</button>
+    
+    <div class="hide" id="easyPart">
+         <p id="points"></p>
+        <p id="good">
+            <div id="WellDone" class="hide">
+                <img class="cklap" src="pictcher\giphy.gif" />
+            </div>
+        </p>
+        <p id="que"></p>
+        <p id="answer">
+            <input id="test" type="number" placeholder="הקלד את תשובתך" required/> 
+            <br><br><br>
+            <input id="go" type="submit" value="קדימה">
+        </p>
+       
+        
+        <a href="med.html" id="next-game" class="hide">לשלב הבא!</a>
+        
+        <a href="easy.html" id="this-game" class="hide">נסה שוב</a>
+    </div><!--easyPart-->
+
+
+    <script src="easy.js"></script>
+              
+   </body>
+</html>
